@@ -166,32 +166,6 @@
   .card h3{font-size:16px; font-weight:600; margin-bottom:8px;}
   .card p{color:var(--muted); font-size:14px;}
 
-  /* ---------- PACKAGES ---------- */
-  .pkgs{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px;}
-  @media(max-width:760px){.pkgs{grid-template-columns:1fr;}}
-  .pkg{
-    background:var(--panel); border:1px solid var(--line);
-    border-radius:8px; padding:26px 22px; display:flex; flex-direction:column;
-  }
-  .pkg.featured{border-color:var(--teal); box-shadow:0 0 0 1px var(--teal);}
-  .pkg-name{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase;}
-  .pkg-price{font-family:'Newsreader',serif; font-size:38px; margin:10px 0 4px;}
-  .pkg-price span{font-size:15px; color:var(--muted); font-family:'Inter',sans-serif;}
-  .pkg-desc{color:var(--muted); font-size:13.5px; margin-bottom:18px;}
-  .pkg ul{list-style:none; flex-grow:1;}
-  .pkg li{
-    font-size:13.5px; padding:8px 0; border-top:1px solid var(--line);
-    display:flex; gap:8px;
-  }
-  .pkg li:first-child{border-top:none;}
-  .pkg li::before{content:"→"; color:var(--teal); flex-shrink:0;}
-  .pkg-cta{
-    margin-top:20px; text-align:center; padding:11px; border-radius:4px;
-    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
-    background:rgba(255,255,255,0.04); border:1px solid var(--line-strong);
-  }
-  .pkg.featured .pkg-cta{background:var(--teal); color:#06211d; border:none;}
-
   /* ---------- STACK STRIP ---------- */
   .stack{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
   .chip{
@@ -221,25 +195,24 @@
     <div class="brand">serhii<span>@</span>analytics</div>
     <div class="links">
       <a href="#work">Work</a>
-      <a href="#packages">Packages</a>
+      <a href="#retention">Retention</a>
       <a href="#stack">Stack</a>
     </div>
-    <a class="cta-btn" href="https://www.fiverr.com/s/qD2KvpZ" target="_blank" rel="noopener">Hire me</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">AVAILABLE FOR NEW PROJECTS</div>
-    <h1>I turn raw data into decisions your business can <em>act on</em>.</h1>
+    <div class="eyebrow">RetailPulse / Synthetic retail data</div>
+    <h1>Retail sales and <em>customer retention</em>.</h1>
     <p class="lede">
-      SQL database design and analytics for e-commerce, retail, and SaaS teams —
-      customer segmentation, retention reporting, and dashboards built on queries
-      that hold up under real business scrutiny, not just tutorials.
+      Across five fictional stores, 2,631 completed orders generated $2,796,794.50.
+      Customers spent an average of $1,063.02 per completed order.
+      The sample covers February 13, 2023 through August 1, 2026.
     </p>
     <div class="hero-actions">
-      <a class="btn-primary" href="#contact">Start a project</a>
-      <a class="btn-ghost" href="#work">See the sample project</a>
+      <a class="btn-primary" href="#work">See customer segments</a>
+      <a class="btn-ghost" href="#retention">See monthly retention</a>
     </div>
 
     <div class="terminal" id="work">
@@ -248,17 +221,18 @@
         <div class="term-title">retail.db — customer segmentation</div>
       </div>
       <div class="term-body">
-        <div><span class="prompt">$</span> <span class="term-cmd">sqlite3 retail.db < queries/02_customer_segmentation.sql</span></div>
-        <div class="term-comment">-- RFM segment summary, 500 customers / 3,000 orders</div>
+        <div><span class="prompt">$</span> <span class="term-cmd">sqlite3 retail.db &lt; queries/02_customer_segmentation.sql</span></div>
+        <div class="term-comment">-- 392 customers with completed orders / 500 customer profiles / 3,000 total orders</div>
         <table class="rfm">
           <tr><th>segment</th><th>customers</th><th>revenue</th></tr>
-          <tr><td><span class="tag tag-risk">At Risk (High Value)</span></td><td class="num">94</td><td class="num">$1,228,138.91</td></tr>
-          <tr><td><span class="tag tag-attn">Needs Attention</span></td><td class="num">104</td><td class="num">$791,927.35</td></tr>
-          <tr><td><span class="tag tag-champ">Champions</span></td><td class="num">24</td><td class="num">$274,457.89</td></tr>
-          <tr><td><span class="tag tag-loyal">Loyal Customers</span></td><td class="num">35</td><td class="num">$206,708.53</td></tr>
-          <tr><td><span class="tag tag-new">New / Promising</span></td><td class="num">97</td><td class="num">$202,821.96</td></tr>
-          <tr><td><span class="tag tag-lost">Lost / Churned</span></td><td class="num">38</td><td class="num">$92,739.86</td></tr>
+          <tr><td><span class="tag tag-champ">Champions</span></td><td class="num">83</td><td class="num">$1,141,221.71</td></tr>
+          <tr><td><span class="tag tag-attn">Needs Attention</span></td><td class="num">111</td><td class="num">$824,364.57</td></tr>
+          <tr><td><span class="tag tag-risk">At Risk (High Value)</span></td><td class="num">25</td><td class="num">$278,721.11</td></tr>
+          <tr><td><span class="tag tag-loyal">Loyal Customers</span></td><td class="num">38</td><td class="num">$234,269.43</td></tr>
+          <tr><td><span class="tag tag-lost">Lost / Churned</span></td><td class="num">100</td><td class="num">$230,812.60</td></tr>
+          <tr><td><span class="tag tag-new">New / Promising</span></td><td class="num">35</td><td class="num">$87,405.08</td></tr>
         </table>
+        <p class="term-comment">Champions account for 40.8% of completed-order revenue. The 25 high-value at-risk customers account for 10.0%.</p>
       </div>
     </div>
   </div>
@@ -288,7 +262,7 @@
       <div class="card">
         <div class="idx">03</div>
         <h3>Cohort retention analysis</h3>
-        <p>Month-by-month retention curves so you can see exactly where customers drop off after their first purchase.</p>
+        <p>Each cohort groups customers by their first completed purchase. Monthly retention counts distinct buyers who placed another completed order in the specified month.</p>
       </div>
       <div class="card">
         <div class="idx">04</div>
@@ -303,57 +277,30 @@
       <div class="card">
         <div class="idx">06</div>
         <h3>Query optimization</h3>
-        <p>EXPLAIN ANALYZE walkthroughs and indexing fixes when your existing queries are the ones slowing you down.</p>
+        <p>SQLite EXPLAIN QUERY PLAN helps identify table scans and check whether a query uses an index.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="packages">
+<section id="retention">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Packages</div>
-      <h2>Pick a starting point — every project is scoped to your data.</h2>
+      <div class="kicker">Monthly retention</div>
+      <h2>When did the May buyers return?</h2>
+      <p class="section-sub">Eighteen customers made their first completed purchase in May 2026. The table counts each buyer once per month. The August observation covers a single day, the last day in the sample.</p>
     </div>
-    <div class="pkgs">
-      <div class="pkg">
-        <div class="pkg-name">Basic</div>
-        <div class="pkg-price">$60</div>
-        <div class="pkg-desc">A focused set of queries against your existing database.</div>
-        <ul>
-          <li>Up to 5 custom SQL queries</li>
-          <li>Joins, filtering, aggregation</li>
-          <li>Delivered as runnable .sql + short write-up</li>
-          <li>2-day delivery</li>
-        </ul>
-        <div class="pkg-cta">Get started</div>
-      </div>
-      <div class="pkg featured">
-        <div class="pkg-name">Standard</div>
-        <div class="pkg-price">$180</div>
-        <div class="pkg-desc">Full analytics layer for one part of your business.</div>
-        <ul>
-          <li>Schema review or design</li>
-          <li>RFM segmentation or cohort retention</li>
-          <li>Reusable views for your BI tool</li>
-          <li>1 revision round</li>
-          <li>4-day delivery</li>
-        </ul>
-        <div class="pkg-cta">Most popular</div>
-      </div>
-      <div class="pkg">
-        <div class="pkg-name">Premium</div>
-        <div class="pkg-price">$400+</div>
-        <div class="pkg-desc">End-to-end analytics database, built around your data.</div>
-        <ul>
-          <li>Full schema design + indexing</li>
-          <li>Segmentation, retention, and trend reporting</li>
-          <li>Views, triggers, and performance tuning</li>
-          <li>Documentation + handoff call</li>
-          <li>7–10 day delivery</li>
-        </ul>
-        <div class="pkg-cta">Get started</div>
-      </div>
+    <div class="term-body">
+      <table class="rfm">
+        <caption>May 2026 cohort &middot; 18 buyers</caption>
+        <thead><tr><th scope="col">Month observed</th><th scope="col">Active buyers</th><th scope="col">Share of cohort</th></tr></thead>
+        <tbody>
+          <tr><td>May 2026</td><td class="num">18</td><td class="num">100.0%</td></tr>
+          <tr><td>June 2026</td><td class="num">11</td><td class="num">61.1%</td></tr>
+          <tr><td>July 2026</td><td class="num">12</td><td class="num">66.7%</td></tr>
+          <tr><td>August 1, 2026</td><td class="num">1</td><td class="num">5.6%</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -377,13 +324,8 @@
   </div>
 </section>
 
-<footer id="contact">
+<footer>
   <div class="wrap">
-    <div class="contact-box">
-      <h2>Have a dataset that should be telling you more?</h2>
-      <p>Send a short description of what you're tracking and what decision you're trying to make — I'll reply with a scoped plan, no generic template.</p>
-      <a class="btn-primary" href="https://www.fiverr.com/s/qD2KvpZ" target="_blank" rel="noopener">Message me on Fiverr</a>
-    </div>
     <div class="foot-meta">
       <span>© 2026 Serhii Alekseichuk</span>
       <span>SQL · Data Analytics · Reporting</span>

@@ -21,10 +21,10 @@ scored AS (
         last_order_date,
         frequency,
         monetary,
-        CAST(julianday('2026-08-01') - julianday(last_order_date) AS INTEGER) AS recency_days,
-        NTILE(5) OVER (ORDER BY julianday(last_order_date) DESC) AS recency_score,
-        NTILE(5) OVER (ORDER BY frequency ASC)                   AS frequency_score,
-        NTILE(5) OVER (ORDER BY monetary ASC)                    AS monetary_score
+        CAST(julianday(MAX(last_order_date) OVER ()) - julianday(last_order_date) AS INTEGER) AS recency_days,
+        NTILE(5) OVER (ORDER BY last_order_date, customer_id) AS recency_score,
+        NTILE(5) OVER (ORDER BY frequency, customer_id)       AS frequency_score,
+        NTILE(5) OVER (ORDER BY monetary, customer_id)        AS monetary_score
     FROM customer_orders
 )
 SELECT
@@ -55,9 +55,9 @@ WITH customer_orders AS (
 ),
 scored AS (
     SELECT customer_id,
-        NTILE(5) OVER (ORDER BY julianday(last_order_date) DESC) AS r,
-        NTILE(5) OVER (ORDER BY frequency ASC) AS f,
-        NTILE(5) OVER (ORDER BY monetary ASC) AS m,
+        NTILE(5) OVER (ORDER BY last_order_date, customer_id) AS r,
+        NTILE(5) OVER (ORDER BY frequency, customer_id) AS f,
+        NTILE(5) OVER (ORDER BY monetary, customer_id) AS m,
         monetary
     FROM customer_orders
 ),
