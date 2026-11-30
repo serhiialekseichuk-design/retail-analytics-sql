@@ -25,8 +25,8 @@ is closer to what a data analyst actually delivers:
 
 ## Sample results
 
-Real output from the included dataset (500 customers, ~2,600
-completed orders):
+Output from the included synthetic dataset (500 customer profiles,
+3,000 orders, 2,631 completed orders):
 
 **Store performance**
 
@@ -44,16 +44,16 @@ Total revenue across all stores: **$2,796,794.50**
 
 | Segment | Customers | Revenue |
 |---|---|---|
-| At Risk (High Value) | 94 | $1,228,138.91 |
-| Needs Attention | 104 | $791,927.35 |
-| Champions | 24 | $274,457.89 |
-| Loyal Customers | 35 | $206,708.53 |
-| New / Promising | 97 | $202,821.96 |
-| Lost / Churned | 38 | $92,739.86 |
+| Champions | 83 | $1,141,221.71 |
+| Needs Attention | 111 | $824,364.57 |
+| At Risk (High Value) | 25 | $278,721.11 |
+| Loyal Customers | 38 | $234,269.43 |
+| Lost / Churned | 100 | $230,812.60 |
+| New / Promising | 35 | $87,405.08 |
 
-94 customers flagged "At Risk (High Value)" account for **44% of
-total revenue** — a direct, actionable retention target that the
-raw orders table alone doesn't surface.
+These segments cover the 392 customers with a completed order. Champions
+generated **40.8%** of completed-order revenue. The 25 high-value
+at-risk customers generated **10.0%**.
 
 ## Entity-relationship diagram
 
