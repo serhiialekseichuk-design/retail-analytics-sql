@@ -221,7 +221,7 @@
         <div class="term-title">retail.db — customer segmentation</div>
       </div>
       <div class="term-body">
-        <div><span class="prompt">$</span> <span class="term-cmd">sqlite3 retail.db &lt; queries/02_customer_segmentation.sql</span></div>
+        <div><span class="prompt">$</span> <span class="term-cmd">sqlite3 -readonly retail.db ".read queries/02_customer_segmentation.sql"</span></div>
         <div class="term-comment">-- 392 customers with completed orders / 500 customer profiles / 3,000 total orders</div>
         <table class="rfm">
           <tr><th>segment</th><th>customers</th><th>revenue</th></tr>
@@ -242,7 +242,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">What I build</div>
-      <h2>Not SELECT * — decisions.</h2>
+      <h2>SQL for retail reporting</h2>
       <p class="section-sub">
         Every project starts from a real schema and ends with a query a stakeholder
         can act on the same day.
@@ -272,7 +272,7 @@
       <div class="card">
         <div class="idx">05</div>
         <h3>Views & automation</h3>
-        <p>Reusable views ready for Metabase/Power BI/Tableau, plus triggers that keep totals and stock in sync automatically.</p>
+        <p>Explore reusable SQLite views and triggers that demonstrate how order totals and stock can be maintained.</p>
       </div>
       <div class="card">
         <div class="idx">06</div>
@@ -309,17 +309,14 @@
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Toolkit</div>
-      <h2>Works with what you already run.</h2>
+      <h2>Technology used in this demo</h2>
     </div>
     <div class="stack">
-      <div class="chip">PostgreSQL</div>
-      <div class="chip">MySQL</div>
       <div class="chip">SQLite</div>
       <div class="chip">Window Functions</div>
       <div class="chip">CTEs</div>
       <div class="chip">Query Optimization</div>
-      <div class="chip">Python (pandas)</div>
-      <div class="chip">Metabase / Power BI</div>
+      <div class="chip">Python (standard library)</div>
     </div>
   </div>
 </section>
