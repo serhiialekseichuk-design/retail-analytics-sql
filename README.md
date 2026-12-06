@@ -4,7 +4,9 @@ A realistic multi-store retail/e-commerce database with a set of
 analytical SQL queries modeled on real business reporting: schema
 design, indexing, CTEs, window functions, views, and triggers.
 
-## Why this project
+[View the published analysis](https://serhiialekseichuk-design.github.io/retail-analytics-sql/)
+
+## What this project demonstrates
 
 Most beginner SQL portfolios show `SELECT * FROM table`. This one
 is closer to what a data analyst actually delivers:
@@ -54,6 +56,8 @@ Total revenue across all stores: **$2,796,794.50**
 These segments cover the 392 customers with a completed order. Champions
 generated **40.8%** of completed-order revenue. The 25 high-value
 at-risk customers generated **10.0%**.
+
+![Revenue by customer segment in the synthetic RetailPulse dataset](retailpulse-customer-segments.png)
 
 ## Entity-relationship diagram
 
@@ -150,8 +154,7 @@ the data).
 ```bash
 git clone https://github.com/serhiialekseichuk-design/retail-analytics-sql.git
 cd retail-analytics-sql
-sqlite3 retail.db < views_and_triggers.sql
-sqlite3 retail.db < queries/01_business_kpis.sql
+sqlite3 -readonly retail.db ".read queries/01_business_kpis.sql"
 ```
 
 Or explore interactively:
@@ -176,7 +179,7 @@ python seed_data.py
 pkg install sqlite python -y
 cd retail-analytics-sql
 python seed_data.py
-sqlite3 retail.db < queries/02_customer_segmentation.sql
+sqlite3 -readonly retail.db ".read queries/02_customer_segmentation.sql"
 ```
 
 **Pydroid 3:** open `seed_data.py` and run it — it uses only the
