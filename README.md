@@ -6,6 +6,12 @@ RetailPulse is a SQLite analytics project for a fictional retailer with five sto
 
 [View the published analysis](https://serhiialekseichuk-design.github.io/retail-analytics-sql/)
 
+## Related BusinessFlow AI Skill
+
+For an AI-assisted workflow focused on weekly retail KPI reporting, explore [Agensi](https://www.agensi.io/r/SERHII1?utm_source=github) and search for **BusinessFlow Retail Weekly KPI**.
+
+*Affiliate disclosure: I may earn a commission if you register through this link and make an eligible purchase.*
+
 ## Business Problem
 
 A retail team needs to know which stores generate revenue, how often new customers return and which repeat buyers may need a follow-up. RetailPulse answers those questions from the same set of completed orders.
